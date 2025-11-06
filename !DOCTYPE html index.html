@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GetYoungRich - Build Wealth, Master Skills</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: gold;
+    }
+    header, footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      font-weight: bold;
+    }
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2, h3 {
+      color: gold;
+    }
+    button {
+      background-color: gold;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    section {
+      margin-bottom: 40px;
+      border-bottom: 1px solid gold;
+      padding-bottom: 20px;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    ul li::before {
+      content: "💰 ";
+    }
+    .course-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .paypal-button-container {
+      margin-top: 10px;
+    }
+  </style>
+
+  <!-- PayPal SDK, replace YOUR_CLIENT_ID below -->
+  <script src="https://www.paypal.com/sdk/js?client-id=AWekv-dCiaAMRThnNG0Vga_Ho2J7eqfXHAMRXaQZwAJ6g-JhDtIsh4FiW5Rl48JZEtR6PuRg1i6YVEpT=USD"></script>
+</head>
+<body>
+
+<header>
+  <h1>GetYoungRich</h1>
+  <p>Build Wealth. Master Skills. Live Young & Rich.</p>
+  <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Get Started → See Courses</button>
+</header>
+
+<main>
+
+  <section id="why">
+    <h2>Why GetYoungRich?</h2>
+    <p>GetYoungRich isn’t just another learning platform — it’s your shortcut to real results. We cut the fluff and deliver actionable strategies taught by experts who’ve already succeeded. Join thousands of students who have transformed their income and lifestyle.</p>
+    <ul>
+      <li>Proven wealth-building methods</li>
+      <li>Step-by-step, actionable strategies</li>
+      <li>Learn anywhere, anytime</li>
+      <li>Certificates that open doors and opportunities</li>
+    </ul>
+  </section>
+
+  <section id="courses">
+    <h2>Courses</h2>
+
+    <!-- Course 1 -->
+    <article>
+      <h3>Master the Art of Selling — 1.1 Edition</h3>
+      <p>Learn the proven strategies to sell anything effectively. Whether you’re selling products, services, or ideas, this course gives you the tools to convert leads into loyal customers with confidence and ease.</p>
+      <ul>
+        <li>How to identify your perfect customer</li>
+        <li>Persuasive sales techniques that actually work</li>
+        <li>Closing deals without pressure or pushiness</li>
+        <li>Turning every sale into repeat business</li>
+      </ul>
+      <p class="course-price">$19</p>
+      <div id="paypal-button-1" class="paypal-button-container"></div>
+    </article>
+
+    <!-- Course 2 -->
+    <article>
+      <h3>Turn Reselling into Real Income</h3>
+      <p>Discover how to buy low, sell high, and generate consistent profits through reselling. This course gives you a step-by-step guide to spotting opportunities, sourcing products, and scaling your reselling business.</p>
+      <ul>
+        <li>Finding profitable products to resell</li>
+        <li>Platforms and strategies for maximum reach</li>
+        <li>Pricing, negotiation, and profit optimization</li>
+        <li>Scaling your reselling business for long-term income</li>
+      </ul>
+      <p class="course-price">$19</p>
+      <div id="paypal-button-2" class="paypal-button-container"></div>
+    </article>
+
+    <!-- Course 3 -->
+    <article>
+      <h3>Start Earning Early, Build Wealth Fast</h3>
+      <p>Learn the secrets to making money at a young age and building financial freedom from scratch. This course is designed for ambitious young entrepreneurs who want results fast.</p>
+      <ul>
+        <li>Identifying high-potential income opportunities</li>
+        <li>Side hustles that actually pay</li>
+        <li>Mindset hacks for wealth-building early in life</li>
+        <li>Turning skills and passions into cash</li>
+      </ul>
+      <p class="course-price">$19</p>
+      <div id="paypal-button-3" class="paypal-button-container"></div>
+    </article>
+  </section>
+
+  <section id="testimonials">
+    <h2>Real Results. Real Students.</h2>
+    <p>"I launched my first side hustle in 60 days and doubled my income. GetYoungRich works!" – Alex R.</p>
+    <p>"These courses gave me the mindset and strategies to finally start investing confidently." – Mia K.</p>
+    <p>"I went from zero knowledge to building my first profitable business. This platform is a game-changer!" – Jordan T.</p>
+  </section>
+
+  <section id="final-cta">
+    <h2>Ready to Transform Your Life & Income?</h2>
+    <p>Join thousands of ambitious learners who are building wealth, mastering skills, and living young and rich. Your success starts here.</p>
+    <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Get Started Today</button>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 GetYoungRich | Transform your skills, your income, and your life | Privacy Policy | Terms of Service</p>
+</footer>
+
+<script>
+  // Replace YOUR_CLIENT_ID in the <script src> tag with your actual PayPal Client ID
+
+  // PayPal buttons for 3 courses with $19 price
+  paypal.Buttons({
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: '19.00' }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert('Thank you for purchasing Master the Art of Selling!');
+        // You can redirect to a thank-you page here
+        // window.location.href = "thank-you.html";
+      });
+    }
+  }).render('#paypal-button-1');
+
+  paypal.Buttons({
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: '19.00' }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert('Thank you for purchasing Turn Reselling into Real Income!');
+        // You can redirect to a thank-you page here
+        // window.location.href = "thank-you.html";
+      });
+    }
+  }).render('#paypal-button-2');
+
+  paypal.Buttons({
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: '19.00' }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert('Thank you for purchasing Start Earning Early, Build Wealth Fast!');
+        // You can redirect to a thank-you page here
+        // window.location.href = "thank-you.html";
+      });
+    }
+  }).render('#paypal-button-3');
+</script>
+
+</body>
+</html>
